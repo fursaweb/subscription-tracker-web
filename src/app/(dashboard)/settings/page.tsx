@@ -1,0 +1,13 @@
+export default function SettingsPage() {
+  return (
+    <section className="space-y-2">
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        Settings
+      </h1>
+
+      <p className="text-muted-foreground">
+        Manage your account and application preferences.
+      </p>
+    </section>
+  );
+}
