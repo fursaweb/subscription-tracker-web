@@ -1,18 +1,13 @@
-import {
-  CalendarClock,
-  CirclePause,
-  CreditCard,
-  Plus,
-  WalletCards,
-} from "lucide-react";
+import { Plus } from "lucide-react";
 
-import {
-  ContentCard,
-  EmptyState,
-  MetricCard,
-  PageHeader,
-} from "@/components/common";
+import { PageHeader } from "@/components/common";
 import { Button } from "@/components/ui/button";
+import { dashboardMetrics, monthlySpend, upcomingRenewals } from "@/data";
+import {
+  DashboardMetrics,
+  MonthlySpendingChart,
+  UpcomingRenewals,
+} from "@/features/dashboard";
 
 export default function DashboardPage() {
   return (
@@ -28,62 +23,12 @@ export default function DashboardPage() {
         }
       />
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard
-          title="Monthly spend"
-          value="$84.97"
-          icon={WalletCards}
-          trend={{
-            value: "8% lower",
-            sentiment: "positive",
-          }}
-          description="than last month"
-        />
+      <DashboardMetrics metrics={dashboardMetrics} />
 
-        <MetricCard
-          title="Active subscriptions"
-          value="8"
-          icon={CreditCard}
-          description="Across three currencies"
-        />
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)]">
+        <MonthlySpendingChart items={monthlySpend} />
 
-        <MetricCard
-          title="Upcoming renewals"
-          value="3"
-          icon={CalendarClock}
-          description="Within the next seven days"
-        />
-
-        <MetricCard
-          title="Paused subscriptions"
-          value="1"
-          icon={CirclePause}
-          description="Not included in monthly spend"
-        />
-      </section>
-
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)]">
-        <ContentCard
-          title="Monthly spending"
-          description="Your recurring expenses over the last six months."
-        >
-          <EmptyState
-            icon={WalletCards}
-            title="Spending chart is coming next"
-            description="This area will display monthly spending based on mock subscription data."
-          />
-        </ContentCard>
-
-        <ContentCard
-          title="Upcoming renewals"
-          description="Payments due within the next seven days."
-        >
-          <EmptyState
-            icon={CalendarClock}
-            title="No renewals to display"
-            description="Upcoming subscription renewals will appear here."
-          />
-        </ContentCard>
+        <UpcomingRenewals items={upcomingRenewals} />
       </div>
     </div>
   );
