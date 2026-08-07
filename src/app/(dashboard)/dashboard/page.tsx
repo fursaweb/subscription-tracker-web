@@ -14,9 +14,17 @@ export default function DashboardPage() {
     <div className="space-y-8">
       <PageHeader
         title="Dashboard"
-        description="Track your subscriptions, renewals, and recurring expenses."
+        description={
+          <>
+            Track your{" "}
+            <span className="font-medium text-violet-600">subscriptions</span>,{" "}
+            <span className="font-medium text-blue-600">renewals</span>, and
+            recurring{" "}
+            <span className="font-medium text-orange-600">expenses</span>.
+          </>
+        }
         actions={
-          <Button>
+          <Button className="bg-violet-600 text-white shadow-sm hover:bg-violet-700">
             <Plus />
             Add subscription
           </Button>

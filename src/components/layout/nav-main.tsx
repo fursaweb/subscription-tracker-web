@@ -38,6 +38,7 @@ export function NavMain({ items }: NavMainProps) {
                   render={<Link href={item.href} />}
                   isActive={isActive}
                   tooltip={item.title}
+                  className="data-active:bg-violet-100 data-active:text-violet-700 data-active:hover:bg-violet-100"
                 >
                   <item.icon />
                   <span>{item.title}</span>

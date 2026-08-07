@@ -16,7 +16,7 @@ export function AppLogo() {
           size="lg"
           className="data-[state=open]:bg-sidebar-accent"
         >
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-linear-to-br from-violet-600 to-indigo-500 text-white shadow-sm">
             <WalletCards className="size-4" />
           </span>
 

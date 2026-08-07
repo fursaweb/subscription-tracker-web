@@ -1,3 +1,3 @@
-export { DashboardMetrics } from "./components/DashboardMetrics";
-export { MonthlySpendingChart } from "./components/MonthlySpendingChart";
-export { UpcomingRenewals } from "./components/UpcomingRenewals";
+export { DashboardMetrics } from "./components/dashboard-metrics";
+export { MonthlySpendingChart } from "./components/monthly-spending-chart";
+export { UpcomingRenewals } from "./components/upcoming-renewals";

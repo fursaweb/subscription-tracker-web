@@ -45,6 +45,12 @@ export function MonthlySpendingChart({ items }: MonthlySpendingChartProps) {
 
   const polylinePoints = chartPoints.map(({ x, y }) => `${x},${y}`).join(" ");
 
+  const areaPoints = [
+    `${chartPoints[0]?.x ?? 0},${CHART_HEIGHT}`,
+    ...chartPoints.map(({ x, y }) => `${x},${y}`),
+    `${chartPoints.at(-1)?.x ?? CHART_WIDTH},${CHART_HEIGHT}`,
+  ].join(" ");
+
   return (
     <ContentCard
       title="Monthly spending"
@@ -58,6 +64,12 @@ export function MonthlySpendingChart({ items }: MonthlySpendingChartProps) {
           aria-label="Monthly spending line chart"
           className="h-auto w-full"
         >
+          <defs>
+            <linearGradient id="spending-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#7c3aed" stopOpacity="0" />
+            </linearGradient>
+          </defs>
           {[0.25, 0.5, 0.75].map((position) => {
             const y = CHART_HEIGHT * position;
 
@@ -74,14 +86,15 @@ export function MonthlySpendingChart({ items }: MonthlySpendingChartProps) {
             );
           })}
 
+          <polygon points={areaPoints} fill="url(#spending-gradient)" />
+
           <polyline
             points={polylinePoints}
             fill="none"
-            stroke="currentColor"
+            stroke="#7c3aed"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="text-primary"
           />
 
           {chartPoints.map(({ x, y }, index) => (
@@ -90,7 +103,8 @@ export function MonthlySpendingChart({ items }: MonthlySpendingChartProps) {
               cx={x}
               cy={y}
               r="5"
-              className="fill-background stroke-primary"
+              className="fill-white"
+              stroke="#7c3aed"
               strokeWidth="3"
             />
           ))}

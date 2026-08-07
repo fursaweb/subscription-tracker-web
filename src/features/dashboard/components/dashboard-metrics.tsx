@@ -23,6 +23,7 @@ export function DashboardMetrics({ metrics }: DashboardMetricsProps) {
         title="Monthly spend"
         value={formatCurrency(metrics.monthlySpend, CURRENCY.USD)}
         icon={WalletCards}
+        tone="violet"
         trend={{
           value: "8% lower",
           sentiment: "positive",
@@ -34,6 +35,7 @@ export function DashboardMetrics({ metrics }: DashboardMetricsProps) {
         title="Active subscriptions"
         value={String(metrics.activeSubscriptions)}
         icon={CreditCard}
+        tone="blue"
         description="Currently included in tracking"
       />
 
@@ -41,6 +43,7 @@ export function DashboardMetrics({ metrics }: DashboardMetricsProps) {
         title="Upcoming renewals"
         value={String(metrics.upcomingRenewals)}
         icon={CalendarClock}
+        tone="orange"
         description="Within the next seven days"
       />
 
@@ -48,6 +51,7 @@ export function DashboardMetrics({ metrics }: DashboardMetricsProps) {
         title="Paused subscriptions"
         value={String(metrics.pausedSubscriptions)}
         icon={CirclePause}
+        tone="green"
         description="Excluded from monthly spend"
       />
     </section>
